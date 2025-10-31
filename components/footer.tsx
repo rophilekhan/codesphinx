@@ -6,108 +6,93 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-card border-t border-accent/20 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-8 mb-8">
+    <footer className="relative bg-[#0a0a0a] py-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      {/* subtle radial glow background */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(255,125,0,0.05),transparent_70%)] pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto relative z-10">
+        <div className="grid md:grid-cols-4 gap-8 mb-12">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-gradient-to-br from-accent to-orange-600 rounded-lg flex items-center justify-center">
+            <div className="flex items-center gap-4 mb-4">
+              {/* <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-pink-500 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold">C</span>
-              </div>
-              <span className="font-bold gradient-text">Codesphinx</span>
+              </div> */}
+              <div className="flex items-center gap-4 mb-4">
+  {/* Logo Image */}
+  <img
+    src="/logo.png"   // <- replace with your logo path
+    alt="Codesphinx Logo"
+    className="w-12 h-12 object-cover rounded-lg"
+  />
+
+  {/* Company Name */}
+  {/* <span className="font-bold text-white text-lg">
+    Codesphinx
+  </span> */}
+</div>
+
             </div>
-            <p className="text-sm text-muted-foreground">Solving the riddles of digital innovation</p>
+            <p className="text-sm text-gray-400">
+              Solving the riddles of digital innovation
+            </p>
           </div>
 
           {/* Services */}
           <div>
-            <h4 className="font-bold mb-4">Services</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>
-                <a href="#" className="hover:text-accent transition-colors">
-                  Web Development
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-accent transition-colors">
-                  Mobile Apps
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-accent transition-colors">
-                  Cloud Solutions
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-accent transition-colors">
-                  UI/UX Design
-                </a>
-              </li>
+            <h4 className="font-bold mb-4 text-white">Services</h4>
+            <ul className="space-y-2 text-sm text-gray-400">
+              {["Web Development", "Mobile Apps", "Cloud Solutions", "UI/UX Design"].map((service, i) => (
+                <li key={i}>
+                  <a
+                    href="#"
+                    className="hover:text-orange-400 transition-colors duration-300"
+                  >
+                    {service}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Company */}
           <div>
-            <h4 className="font-bold mb-4">Company</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>
-                <a href="#about" className="hover:text-accent transition-colors">
-                  About Us
-                </a>
-              </li>
-              <li>
-                <a href="#portfolio" className="hover:text-accent transition-colors">
-                  Portfolio
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="hover:text-accent transition-colors">
-                  Contact
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-accent transition-colors">
-                  Blog
-                </a>
-              </li>
+            <h4 className="font-bold mb-4 text-white">Company</h4>
+            <ul className="space-y-2 text-sm text-gray-400">
+              {["About Us", "Portfolio", "Contact"].map((link, i) => (
+                <li key={i}>
+                  <a
+                    href={`#${link.toLowerCase().replace(" ", "")}`}
+                    className="hover:text-orange-400 transition-colors duration-300"
+                  >
+                    {link}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Social */}
           <div>
-            <h4 className="font-bold mb-4">Follow Us</h4>
+            <h4 className="font-bold mb-4 text-white">Follow Us</h4>
             <div className="flex gap-4">
-              <a
-                href="#"
-                className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center hover:bg-accent/20 transition-colors"
-              >
-                <Github size={20} className="text-accent" />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center hover:bg-accent/20 transition-colors"
-              >
-                <Linkedin size={20} className="text-accent" />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center hover:bg-accent/20 transition-colors"
-              >
-                <Twitter size={20} className="text-accent" />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center hover:bg-accent/20 transition-colors"
-              >
-                <Facebook size={20} className="text-accent" />
-              </a>
+              {[ Facebook].map((Icon, i) => (
+                <a
+                  key={i}
+                  href="#"
+                  className="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center hover:bg-gradient-to-br from-orange-500 to-pink-500 transition-all duration-300"
+                >
+                  <Icon className="text-white" size={20} />
+                </a>
+              ))}
             </div>
           </div>
         </div>
 
-        <div className="border-t border-accent/20 pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {currentYear} Codesphinx. All rights reserved. | Solving the Riddles of Digital Innovation</p>
+        <div className="border-t border-white/10 pt-8 text-center text-sm text-gray-500">
+          <p>
+            &copy; {currentYear} Codesphinx. All rights reserved. | Solving the Riddles of Digital Innovation
+          </p>
         </div>
       </div>
     </footer>

@@ -125,154 +125,57 @@
   }
 }
 
-/* Enhanced animations with 3D text effects and more dynamic motions */
+/* ===✨ Enhanced Animations (Final Merged) === */
+
+/* Floating Animations */
 @keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
 }
+.animate-float { animation: float 6s ease-in-out infinite; }
 
-@keyframes float3d {
-  0% {
-    transform: translateY(0px) rotateX(0deg) rotateZ(0deg);
-    opacity: 0.8;
-  }
-  25% {
-    transform: translateY(-15px) rotateX(10deg) rotateZ(5deg);
-    opacity: 1;
-  }
-  50% {
-    transform: translateY(-25px) rotateX(20deg) rotateZ(10deg);
-    opacity: 0.9;
-  }
-  75% {
-    transform: translateY(-15px) rotateX(10deg) rotateZ(5deg);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(0px) rotateX(0deg) rotateZ(0deg);
-    opacity: 0.8;
-  }
+/* Pulse Slow */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
 }
+.animate-pulse-slow { animation: pulse-slow 5s ease-in-out infinite; }
 
+/* Bounce Slow */
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-bounce-slow { animation: bounce-slow 3.5s ease-in-out infinite; }
+
+/* Fade In */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fade-in 1s ease-out forwards; }
+
+/* Glow */
 @keyframes glow {
-  0%,
-  100% {
-    box-shadow: 0 0 20px rgba(255, 140, 66, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(255, 140, 66, 0.6);
-  }
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 140, 66, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(255, 140, 66, 0.6); }
 }
+.animate-glow { animation: glow 2s ease-in-out infinite; }
 
-@keyframes slideInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slideInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
+/* 3D Rotation */
 @keyframes rotate3d {
-  from {
-    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
-  }
-  to {
-    transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
-  }
+  from { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  to { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
 }
+.animate-rotate-3d { animation: rotate3d 8s linear infinite; }
 
-@keyframes pulse-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 20px rgba(255, 140, 66, 0.2), inset 0 0 20px rgba(255, 140, 66, 0.1);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(255, 140, 66, 0.4), inset 0 0 30px rgba(255, 140, 66, 0.2);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
-  }
-  100% {
-    background-position: 1000px 0;
-  }
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-.animate-float3d {
-  animation: float3d 3s ease-in-out infinite;
-}
-
-.animate-glow {
-  animation: glow 2s ease-in-out infinite;
-}
-
-.animate-slide-up {
-  animation: slideInUp 0.6s ease-out;
-}
-
-.animate-slide-down {
-  animation: slideInDown 0.6s ease-out;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.8s ease-out;
-}
-
-.animate-rotate-3d {
-  animation: rotate3d 8s linear infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
-.animate-shimmer {
-  animation: shimmer 3s infinite;
-  background-size: 1000px 100%;
-}
-
-/* Glass morphism effect */
+/* === Glassmorphism & Effects === */
 .glass {
   background: rgba(26, 31, 46, 0.7);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 140, 66, 0.1);
 }
 
-/* Gradient text */
 .gradient-text {
   background: linear-gradient(135deg, #ff8c42 0%, #ffb366 100%);
   -webkit-background-clip: text;
@@ -280,17 +183,16 @@
   background-clip: text;
 }
 
-/* 3D perspective for text */
+/* 3D text depth */
 .text-3d {
   perspective: 1000px;
   transform-style: preserve-3d;
 }
 
-/* Enhanced hover effects */
+/* Hover Lift */
 .hover-lift {
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-
 .hover-lift:hover {
   transform: translateY(-8px) scale(1.02);
   box-shadow: 0 20px 40px rgba(255, 140, 66, 0.2);
